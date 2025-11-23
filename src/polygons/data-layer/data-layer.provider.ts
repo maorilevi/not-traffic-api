@@ -1,4 +1,4 @@
-import { MongoPolygonService } from './mongo-polygon.service';
+import { MongoPolygonService } from './mongo/mongo-polygon.service';
 
 export const DATA_LAYER_INJECT_TOKEN = 'DATA_LAYER_INJECT_TOKEN';
 export const DATE_LAYER_PROVIDER = {

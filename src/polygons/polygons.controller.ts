@@ -8,14 +8,17 @@ import {
   Param,
   Post,
   Put,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { ILogicLayer } from './logic-layer/i-logic-layer';
 import { LOGIC_LAYER_INJECTOR_TOKEN } from './logic-layer/logic-layer.provider';
 import { PolygonDTO } from './models/polygon.dto';
+import { DelayInterceptor } from '../interceptors/delay.interceptor';
 
 @ApiTags('polygons')
 @Controller('polygons')
+@UseInterceptors(new DelayInterceptor(5000))
 export class PolygonsController {
   constructor(
     @Inject(LOGIC_LAYER_INJECTOR_TOKEN)
@@ -25,8 +28,7 @@ export class PolygonsController {
   @Get()
   async getAll(): Promise<PolygonDTO[]> {
     try {
-      const polygons: PolygonDTO[] = await this.logicService.getAll();
-      return polygons;
+      return await this.logicService.getAll();
     } catch {
       throw new InternalServerErrorException('Failed to fetch polygons');
     }
@@ -35,9 +37,7 @@ export class PolygonsController {
   @Post()
   async create(@Body() polygon: PolygonDTO): Promise<PolygonDTO> {
     try {
-      const createdPolygon: PolygonDTO =
-        await this.logicService.create(polygon);
-      return createdPolygon;
+      return await this.logicService.create(polygon);
     } catch {
       throw new InternalServerErrorException(
         `Failed to create polygon with data: ${JSON.stringify(polygon)}`,
@@ -51,9 +51,7 @@ export class PolygonsController {
     @Body() polygon: PolygonDTO,
   ): Promise<PolygonDTO> {
     try {
-      const updatedPolygon: PolygonDTO =
-        await this.logicService.update(polygon);
-      return updatedPolygon;
+      return await this.logicService.update(polygon);
     } catch {
       throw new InternalServerErrorException(
         `Failed to update polygon with data: ${JSON.stringify(polygon)}`,

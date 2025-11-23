@@ -1,5 +1,5 @@
-import { IPolygon } from '../models/polygon';
-import { IDataLayer } from './i-data-layer';
+import { IPolygon } from '../../models/polygon';
+import { IDataLayer } from '../i-data-layer';
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { POLYGON_COLLECTION_NAME, PolygonSchema } from './polygon.schema';

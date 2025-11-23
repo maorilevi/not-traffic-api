@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IPolygon } from '../models/polygon';
+import { IPolygon } from '../../models/polygon';
 
 @Schema({ timestamps: true, _id: true })
 export class PolygonSchema implements IPolygon {
