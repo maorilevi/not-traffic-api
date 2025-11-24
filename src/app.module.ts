@@ -6,7 +6,7 @@ import { PolygonsModule } from './polygons/polygons.module';
   imports: [
     PolygonsModule,
     MongooseModule.forRoot(
-      '',
+      'mongodb://localhost:27017/notraffic',
     ),
   ],
   controllers: [],
